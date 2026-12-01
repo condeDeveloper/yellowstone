@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permutação de Yellowstone</title>
+<meta name="description" content="A permutacao de Yellowstone ate um milhao de termos: os primos chegam em ordem e pelo mesmo padrao, a paridade so quebra nos primos, e o grafico se separa em faixas de primos, pares e impares compostos.">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+<header>
+  <h1>Permutação de Yellowstone</h1>
+  <p>Comece com 1, 2, 3. Cada termo seguinte é o menor número ainda não usado que divide algum fator com o termo de <em>dois atrás</em> e nenhum com o termo de trás. Sai 1, 2, 3, 4, 9, 8, 15, 14, 5, 6, 25, 12... e todo número aparece uma vez, em algum momento.</p>
+</header>
+
+<main>
+
+<section>
+  <h2>O gráfico</h2>
+  <div class="painel">
+    <div class="linha" style="margin-bottom:12px">
+      <select id="quantos" aria-label="quantos termos">
+        <option value="300">300 termos</option>
+        <option value="1000" selected>1.000 termos</option>
+        <option value="10000">10.000 termos</option>
+        <option value="100000">100.000 termos</option>
+      </select>
+      <span class="legenda">
+        <span style="--c:#e0b64a">primo</span>
+        <span style="--c:#4ec9a8">par</span>
+        <span style="--c:#d4536f">ímpar composto</span>
+      </span>
+    </div>
+    <canvas id="grafico" aria-label="a(n) contra n"></canvas>
+    <p id="info" class="fraco">Passe o mouse sobre o gráfico para ver cada termo.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Como cada primo chega</h2>
+  <div class="painel">
+    <div class="linha" style="margin-bottom:12px">
+      <label for="primo">Primo:</label>
+      <input id="primo" type="number" min="2" value="101" style="width:120px">
+      <button id="ver" type="button">Ver o trecho</button>
+    </div>
+    <div id="trecho"></div>
+  </div>
+</section>
+
+<section>
+  <h2>O que um milhão de termos respondeu</h2>
+  <h3>Os primos chegam em ordem, e sempre do mesmo jeito</h3>
+  <p>Nos primeiros 1.000.000 de termos aparecem 40.005 primos, do 2 ao 479.971, em ordem crescente. E todo primo acima de 97 chega pelo mesmo trecho: um par, um ímpar, o dobro do primo, um par, o primo. As únicas exceções são 5, 7, 13, 17, 23, 29, 41, 67, 83 e 97. O primo <code>p</code> chega por volta da posição 2,09·<code>p</code>.</p>
+  <h3>A paridade só quebra nos primos</h3>
+  <p>Do termo 24 em diante, a sequência alterna par e ímpar sem falhar, exceto exatamente uma vez em volta de cada primo: no trecho 2p, x, p, o x e o p são os dois ímpares. São 39.995 quebras, 39.994 delas num primo; a outra é o termo 24.</p>
+  <h3>As retas do gráfico são classes</h3>
+  <p>Na segunda metade do primeiro milhão, todo termo abaixo de 0,7·n é primo (18.832), todo termo entre 0,7·n e 1,05·n é par (240.584), e tudo acima de 1,05·n é ímpar composto: outros 240.584, exatamente o mesmo número dos pares. Nenhuma exceção nas três faixas.</p>
+  <h3>Sete pontos fixos</h3>
+  <p>Só 1, 2, 3, 4, 12, 50 e 86 caem na própria posição. A fração dos termos abaixo da posição desce devagar: 54,10% em mil, 52,00% em um milhão.</p>
+</section>
+
+<section>
+  <h2>Como rodar</h2>
+  <p>Precisa de Node 20 ou mais novo. Sem dependência nenhuma.</p>
+  <pre><code>npm test          # a suíte inteira
+npm run medir     # todas as tabelas
+node ferramentas/medidor.js faixas   # uma tabela só</code></pre>
+  <p>O código está em <a href="https://github.com/condeDeveloper/yellowstone">github.com/condeDeveloper/yellowstone</a>.</p>
+</section>
+
+</main>
+
+<footer>
+  <a href="https://condedeveloper.github.io/">condeDeveloper</a> · MIT
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
