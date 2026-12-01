@@ -1,0 +1,15 @@
+{
+  "name": "yellowstone",
+  "version": "1.0.0",
+  "description": "A permutacao de Yellowstone ate um milhao de termos: os primos chegam em ordem e pelo mesmo padrao, a paridade so quebra nos primos, e o grafico se separa em faixas de primos, pares e impares compostos",
+  "type": "module",
+  "private": false,
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test testes/*.test.js",
+    "medir": "node ferramentas/medidor.js"
+  }
+}
